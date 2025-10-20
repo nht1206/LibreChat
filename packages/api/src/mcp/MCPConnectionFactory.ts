@@ -331,7 +331,7 @@ export class MCPConnectionFactory {
 
       /** Check if there's already an ongoing OAuth flow for this flowId */
       const existingFlow = await this.flowManager.getFlowState(flowId, 'mcp_oauth');
-      if (existingFlow && existingFlow.status === 'PENDING') {
+      if (existingFlow && (existingFlow.status === 'PENDING' || existingFlow.status === 'COMPLETED')) {
         logger.debug(
           `${this.logPrefix} OAuth flow already exists for ${flowId}, waiting for completion`,
         );
